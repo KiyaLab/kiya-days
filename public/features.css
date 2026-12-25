@@ -1,0 +1,505 @@
+#views,
+.segments,
+.cardTools,
+.checks,
+.filters,
+.calHead,
+.node,
+.copy,
+.swatches,
+#links,
+#offsets,
+.compact nav {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+#views {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.segments {
+  background: #e9eef7;
+  border-radius: 12px;
+  gap: 3px;
+  padding: 4px;
+  min-width: 0;
+}
+.segments button {
+  flex: 1 0 auto;
+  color: #49617f;
+  padding: 8px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 9px;
+}
+.segments button[aria-pressed='true'] {
+  color: var(--blue);
+  background: white;
+  box-shadow: 0 1px 4px #132f581a;
+}
+#patterns,
+#modes,
+#classic > .row,
+#moon,
+#many,
+#related {
+  margin-top: 16px;
+}
+.checks,
+.cardTools,
+#offsets,
+.swatches,
+#links {
+  flex-wrap: wrap;
+}
+.checks {
+  gap: 4px 18px;
+}
+#whenFlags .check {
+  margin-top: 12px;
+}
+#tags {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 20px;
+}
+#tags .check {
+  margin: 0 0 10px;
+}
+#zoneHint,
+#moonNote,
+#whenHint {
+  margin-top: 6px;
+}
+.lunarRow,
+#addRow {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1.25fr 1fr;
+}
+#moon {
+  background: #f3f7ff;
+  padding: 10px;
+  border-radius: 12px;
+}
+#related {
+  font-size: 14px;
+}
+summary {
+  cursor: pointer;
+  color: var(--blue);
+  font-weight: 570;
+}
+#related label,
+#links:not(:empty) {
+  margin-top: 10px;
+}
+#links a,
+.feeds a,
+.compact nav a {
+  color: var(--blue);
+  text-decoration: none;
+  font-weight: 600;
+}
+.artboard {
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: white;
+  min-width: 0;
+}
+.artboard #poster {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  isolation: isolate;
+}
+.cardTools {
+  padding: 8px 14px;
+  gap: 0 10px;
+}
+.cardTools button {
+  font-size: 13px;
+  padding: 9px 6px;
+}
+.artboard #poster[data-theme='forest'],
+.theme.forest {
+  background: linear-gradient(140deg, #edfff1, #91d9b8);
+}
+.artboard #poster[data-theme='sunset'],
+.theme.sunset {
+  background: linear-gradient(140deg, #fff6e5, #ffb897);
+}
+.artboard #poster[data-theme='night'],
+.theme.night {
+  background: linear-gradient(140deg, #142e57, #384087);
+  color: white;
+}
+.artboard #poster[data-theme='photo'] {
+  background: #17324b;
+  color: white;
+}
+#poster img.backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.48;
+  z-index: -1;
+}
+#poster:is([data-theme='night'], [data-theme='photo']) :is(h2, p, .count, .count strong, .count span, .mile) {
+  color: white;
+}
+#poster[data-theme='forest'] .count strong {
+  color: #16624f;
+}
+#poster[data-theme='sunset'] .count strong {
+  color: #9a3819;
+}
+.secondary,
+.mile {
+  display: block;
+  margin-top: 6px;
+  font-size: 14px;
+  font-weight: 550;
+}
+#poster #timer {
+  font-weight: 740;
+  font-size: clamp(25px, 3.6vw, 44px);
+  line-height: 1.3;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+#offsets {
+  gap: 6px;
+  margin: 14px 0;
+}
+#offsets button {
+  background: #eff3f9;
+  color: #435975;
+  font-size: 13px;
+  padding: 7px 10px;
+}
+#offsets [aria-pressed='true'] {
+  background: var(--blue);
+  color: white;
+}
+.node {
+  padding: 6px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+}
+.node span {
+  flex: 1;
+}
+.node input[type='time'] {
+  width: 136px;
+  height: 36px;
+}
+.node button {
+  font-size: 21px;
+  padding: 3px 9px;
+}
+#addRow {
+  margin-top: 12px;
+  grid-template-columns: 1fr 1.6fr auto;
+}
+#addRow.exact {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+#addRow input {
+  padding-inline: 6px;
+}
+.filters {
+  margin: 14px 0;
+}
+.filters select {
+  flex-basis: 45%;
+}
+dialog {
+  max-height: 90dvh;
+  overflow: auto;
+}
+#dialogBody {
+  overflow-wrap: anywhere;
+}
+#dialogBody input[type='file'] {
+  padding: 8px;
+}
+textarea {
+  border: 1px solid #ced7e5;
+  resize: vertical;
+  min-height: 95px;
+  border-radius: 10px;
+  padding: 10px;
+  font: inherit;
+  width: 100%;
+  color: inherit;
+}
+.copy button {
+  flex-shrink: 0;
+}
+.swatches .theme {
+  background-color: #d8edff;
+  padding: 12px;
+  flex: 1;
+  border: 2px solid transparent;
+}
+.swatches [aria-pressed='true'] {
+  border-color: var(--blue);
+}
+.record,
+.feeds h3,
+.feeds .subhead {
+  border-top: 1px solid var(--line);
+  padding-top: 15px;
+}
+.record,
+.feeds,
+.invite {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+.record img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: contain;
+  border-radius: 10px;
+}
+.record p {
+  white-space: pre-wrap;
+}
+.feeds .subhead button {
+  flex-shrink: 0;
+}
+#calendar {
+  padding: 22px;
+}
+.calHead {
+  margin-bottom: 20px;
+}
+.calHead h2 {
+  flex: 1;
+}
+.grid.year {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+.year section > button {
+  padding: 7px 0;
+  color: var(--ink);
+}
+.monthGrid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 4px;
+  text-align: center;
+}
+.monthGrid small {
+  padding: 6px 0;
+}
+.cell {
+  min-width: 0;
+  border-radius: 10px;
+  padding: 4px;
+}
+.cell > button {
+  padding: 0;
+  width: 100%;
+  height: 30px;
+  color: #485975;
+  font-weight: 500;
+}
+.month .cell {
+  min-height: 114px;
+  background: #f6f8fc;
+  text-align: left;
+}
+.month .cell > button:first-child {
+  width: 32px;
+}
+.cell.hasDate > button:first-child {
+  font-weight: 750;
+  color: #164bb3;
+  background: #dfedff;
+}
+.cell.today > button:first-child {
+  background: var(--blue);
+  color: white;
+}
+.cell button:hover,
+.upcoming:hover {
+  background: #e9f0ff;
+}
+.cell .chip {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  overflow: hidden;
+  background: #dcf2eb;
+  color: #18654c;
+  text-align: left;
+  padding: 3px 6px;
+  margin: 2px 0;
+  font-size: 12px;
+  height: 24px;
+  border-radius: 5px;
+}
+.chip.deadline {
+  color: #9e3515;
+  background: #ffeadb;
+}
+.year .cell {
+  padding: 0;
+}
+.upcoming {
+  width: 100%;
+  padding: 16px 12px;
+  border-bottom: 1px solid var(--line);
+  display: grid;
+  grid-template-columns: 25% 1fr auto;
+  text-align: left;
+  gap: 10px;
+  align-items: center;
+  overflow-wrap: anywhere;
+}
+.compact {
+  max-width: 660px;
+  margin: auto;
+  min-height: 80dvh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+.compact nav {
+  justify-content: space-between;
+}
+.compact #poster {
+  min-height: 360px;
+}
+@media (max-width: 950px) {
+  .grid.year {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .segments button {
+    padding-inline: 10px;
+  }
+  .node small {
+    max-width: 53%;
+  }
+}
+@media (max-width: 680px) {
+  #calendar {
+    padding: 14px;
+  }
+  .calHead {
+    gap: 5px;
+  }
+  .calHead button {
+    padding: 6px 10px;
+  }
+  .calHead h2 {
+    font-size: 16px;
+  }
+  .grid.year {
+    grid-template-columns: 1fr;
+  }
+  .month .cell {
+    min-height: 58px;
+    padding: 1px;
+    text-align: center;
+  }
+  .month .chip {
+    width: 7px;
+    height: 7px;
+    font-size: 0;
+    padding: 0;
+    display: inline-block;
+    background: #218664;
+    margin: 0 1px;
+    vertical-align: middle;
+  }
+  .month .chip.deadline {
+    background: #d3643f;
+  }
+  .upcoming {
+    grid-template-columns: 1fr auto;
+    padding: 12px 3px;
+    font-size: 14px;
+  }
+  .upcoming strong {
+    grid-column: 1/-1;
+    grid-row: 2;
+  }
+  #pages {
+    width: 100%;
+  }
+  .segments button {
+    font-size: 13px;
+    padding: 9px 6px;
+  }
+  #views {
+    gap: 12px;
+  }
+  .cardTools {
+    padding: 6px 8px;
+    gap: 0 4px;
+  }
+  #poster #timer {
+    font-size: clamp(24px, 7vw, 40px);
+  }
+  .checks {
+    gap: 0 12px;
+  }
+  #addRow {
+    grid-template-columns: 0.8fr 1.4fr auto;
+    gap: 4px;
+  }
+  #addRow button {
+    padding-inline: 8px;
+  }
+  .node input[type='time'] {
+    width: 122px;
+  }
+  .node,
+  .node small {
+    font-size: 12px;
+  }
+  .mile {
+    font-size: 12px;
+  }
+}
+@media (max-width: 370px) {
+  #pages button {
+    padding-inline: 3px;
+    font-size: 12px;
+  }
+  .cardTools button {
+    padding: 6px 4px;
+  }
+}
+@media (max-width: 680px) {
+  #connect {
+    width: 100%;
+  }
+}
+#festival {
+  margin-bottom: 10px;
+}
+.record details strong {
+  display: block;
+  margin: 10px 0;
+}
+.record details {
+  font-size: 14px;
+}
+.artboard #poster[data-theme='lake'] #timer {
+  text-shadow: 0 0 10px #e7f5ff;
+}

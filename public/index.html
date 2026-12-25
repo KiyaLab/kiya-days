@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f6f8fc" />
+    <title>Kiya Days</title>
+    <link rel="icon" href="/days.svg" />
+    <link rel="stylesheet" href="/style.css" />
+    <link rel="stylesheet" href="/features.css" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/icon-192.png" />
+    <script type="module" src="/app.mjs"></script>
+  </head>
+  <body>
+    <header>
+      <div class="bar">
+        <a href="/" class="brand"><img src="/days.svg" alt="" width="36" height="36" />Kiya Days</a>
+        <nav>
+          <button id="watchIntro" type="button" hidden>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="11" />
+              <path d="M10 7.8 16.6 12 10 16.2Z" />
+            </svg>
+            <span id="introLabel"></span><span class="filmTime">1:20</span>
+          </button>
+          <button id="lang">中文</button><button id="account" class="outline" hidden></button>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div class="heading">
+        <div>
+          <h1 id="heading"></h1>
+          <span id="today"></span>
+        </div>
+        <button id="new" hidden></button>
+      </div>
+      <div id="notice" role="alert" hidden></div>
+      <div id="views" hidden>
+        <div class="segments" id="pages"></div>
+        <button id="connect" class="outline"></button>
+      </div>
+      <section id="calendar" class="panel" hidden></section>
+      <div class="columns" hidden>
+        <div class="left">
+          <div class="artboard">
+            <section id="poster"></section>
+            <div class="cardTools">
+              <button id="style"></button>
+              <button id="export"></button>
+              <button id="memories" hidden></button>
+              <button id="share" hidden></button>
+            </div>
+          </div>
+          <section class="panel dates" hidden>
+            <div class="sectionTitle">
+              <h2 id="datesHeading"></h2>
+              <button id="sort"></button>
+            </div>
+            <div class="filters">
+              <input id="search" type="search" maxlength="80" /><select id="filter"></select>
+            </div>
+            <div id="list"></div>
+          </section>
+          <section class="panel" id="schedule">
+            <div class="sectionTitle">
+              <h2 id="scheduleHeading"></h2>
+              <span id="scheduleTime"></span>
+            </div>
+            <div id="plan" aria-live="polite"></div>
+            <button id="history" hidden></button>
+          </section>
+        </div>
+        <section id="editor" class="panel">
+          <form id="form">
+            <div class="sectionTitle">
+              <h2 id="editing"></h2>
+              <button type="button" id="delete" class="danger" hidden></button>
+            </div>
+            <div id="modes" class="segments">
+              <button type="button" id="regular"></button><button type="button" id="deadlineMode"></button>
+            </div>
+            <label
+              ><span id="titleLabel"></span><input id="title" required maxlength="80" autocomplete="off"
+            /></label>
+            <div class="row">
+              <label
+                ><span id="dateLabel"></span
+                ><input type="date" id="date" min="1900-01-01" max="2199-12-31" required /></label
+              ><label id="kindBlock"
+                ><span id="kindLabel"></span
+                ><select id="kind"></select
+              ></label>
+              <label id="deadlineBlock" hidden
+                ><span id="deadlineLabel"></span><input id="deadline" type="time" step="1"
+              /></label>
+            </div>
+            <div id="whenFlags" class="checks">
+              <label class="check"><input type="checkbox" id="yearly" /><span id="yearlyLabel"></span></label>
+              <label class="check"><input type="checkbox" id="lunar" /><span id="lunarLabel"></span></label>
+              <label class="check"
+                ><input type="checkbox" id="countUp" /><span id="countUpLabel"></span
+              ></label>
+            </div>
+            <div id="moon" hidden>
+              <select id="festival"></select>
+              <div class="lunarRow">
+                <select id="ly"></select
+                ><select id="lm"></select
+                ><select id="ld"></select>
+              </div>
+              <p id="moonNote" class="hint"></p>
+            </div>
+            <label id="zoneBlock"
+              ><span id="zoneLabel"></span
+              ><select id="zone"></select
+            ></label>
+            <p id="zoneHint" class="hint"></p>
+            <div id="tags" class="row end">
+              <label
+                ><span id="groupLabel"></span
+                ><input id="group" maxlength="32" list="groups" autocomplete="off" /><datalist
+                  id="groups"
+                ></datalist
+              ></label>
+              <label class="check"><input type="checkbox" id="pinned" /><span id="pinLabel"></span></label>
+            </div>
+            <details id="related">
+              <summary id="relatedTitle"></summary>
+              <label
+                ><span>Tsawke Docs</span
+                ><input id="docs" type="url" maxlength="512" placeholder="https://docs.tsawke.com/"
+              /></label>
+              <label
+                ><span>Tsawke Overleaf</span
+                ><input
+                  id="overleaf"
+                  type="url"
+                  maxlength="512"
+                  placeholder="https://overleaf.tsawke.com/project/"
+              /></label>
+            </details>
+            <div id="links"></div>
+            <p class="hint" id="leap" hidden></p>
+            <div class="emailHead">
+              <h3 id="mailTitle"></h3>
+              <label class="switch"><input type="checkbox" role="switch" id="enabled" /><span></span></label>
+            </div>
+            <p class="hint" id="mailSetup" hidden></p>
+            <div id="settings">
+              <div class="subhead">
+                <label for="to" id="toLabel"></label><button type="button" id="manage"></button>
+              </div>
+              <select id="to"></select>
+              <div id="patterns" class="segments">
+                <button type="button" id="repeat"></button><button type="button" id="multiple"></button>
+              </div>
+              <div id="many" hidden>
+                <div id="offsets"></div>
+                <div id="added"></div>
+                <div id="addRow">
+                  <input type="number" id="lead" min="0" max="365" value="1" /><input
+                    id="nodeTime"
+                    type="time"
+                    value="09:00"
+                  /><input id="exact" type="datetime-local" step="1" /><button
+                    type="button"
+                    id="addMoment"
+                    class="outline"
+                  ></button>
+                </div>
+                <p class="hint" id="whenHint"></p>
+              </div>
+              <div id="classic">
+                <div class="row">
+                  <label
+                    ><span id="advanceLabel"></span
+                    ><span class="unit"
+                      ><input
+                        type="number"
+                        id="advance"
+                        min="0"
+                        max="365"
+                        inputmode="numeric"
+                        required /><span id="unit"></span></span
+                  ></label>
+                  <label
+                    ><span id="freqLabel"></span
+                    ><select id="freq"></select
+                  ></label>
+                </div>
+                <label id="custom" hidden
+                  ><span id="intervalLabel"></span
+                  ><input type="number" id="interval" min="1" max="365" inputmode="numeric"
+                /></label>
+                <div class="row end">
+                  <label><span id="timeLabel"></span><input type="time" id="time" required /></label
+                  ><label class="check"
+                    ><input type="checkbox" id="onDay" /><span id="onDayLabel"></span
+                  ></label>
+                </div>
+              </div>
+              <p id="previewText" class="hint"></p>
+            </div>
+            <p id="error" role="alert" hidden></p>
+            <button type="submit" id="save" class="primary"></button>
+            <p class="hint" id="status"></p>
+          </form>
+        </section>
+      </div>
+    </main>
+    <dialog id="modal">
+      <div class="sectionTitle">
+        <h2 id="dialogTitle"></h2>
+        <button id="close" aria-label="Close">×</button>
+      </div>
+      <div id="dialogBody"></div>
+      <p id="dialogError" role="alert" hidden></p>
+    </dialog>
+    <div role="status" id="toast" hidden></div>
+  </body>
+</html>

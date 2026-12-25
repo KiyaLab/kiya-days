@@ -1,0 +1,22 @@
+{
+  "name": "kiya-days",
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "user": "node scripts/user.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "dependencies": {
+    "fastify": "5.12.10",
+    "@fastify/cookie": "11.1.6",
+    "nodemailer": "10.6.7"
+  },
+  "description": "Count down to birthdays, anniversaries and deadlines with time zone-aware email reminders.",
+  "license": "MIT",
+  "homepage": "https://days.kiyalab.com/",
+  "repository": "github:tsawke/kiya-days"
+}
