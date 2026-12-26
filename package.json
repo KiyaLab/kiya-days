@@ -18,5 +18,5 @@
   "description": "Count down to birthdays, anniversaries and deadlines with time zone-aware email reminders.",
   "license": "MIT",
   "homepage": "https://days.kiyalab.com/",
-  "repository": "github:tsawke/kiya-days"
+  "repository": "github:KiyaLab/kiya-days"
 }

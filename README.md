@@ -12,7 +12,7 @@ Share a reunion date with family while keeping your reminders and photos private
 Install Node.js 24 with npm. The app serves its own interface and stores data in SQLite. You can start with no mail provider or Kiya Lab account.
 
 ```sh
-git clone https://github.com/tsawke/kiya-days.git
+git clone https://github.com/KiyaLab/kiya-days.git
 cd kiya-days
 npm ci
 npm run user -- add Alex
