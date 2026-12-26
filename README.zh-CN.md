@@ -12,7 +12,7 @@
 安装带有 npm 的 Node.js 24。服务自带网页界面，数据保存在本机的 SQLite 数据库。启动时无需配置邮件服务或注册 Kiya Lab 账号。
 
 ```sh
-git clone https://github.com/tsawke/kiya-days.git
+git clone https://github.com/KiyaLab/kiya-days.git
 cd kiya-days
 npm ci
 npm run user -- add Alex
